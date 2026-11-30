@@ -1,0 +1,11 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+.vercel/
+*.py[cod]
+.DS_Store
+data/raw/*.parquet
+data/raw/*.csv
+data/processed/*.parquet
+

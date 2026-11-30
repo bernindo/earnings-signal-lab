@@ -1,0 +1,88 @@
+{
+  "methodology": {
+    "event_window": "Previous trading-day adjusted close to the next five trading sessions",
+    "drawdown_definition": "Minimum cumulative adjusted-close return during the five-session window",
+    "benchmark": "SPY; reported for abnormal returns but not used in the primary drawdown regression",
+    "standard_errors": "HC3 heteroskedasticity-consistent",
+    "interpretation": "Exploratory association, not a causal estimate or trading strategy"
+  },
+  "univariate_hedge_model": {
+    "target": "drawdown_5d",
+    "features": [
+      "hedge_rate_per_1k"
+    ],
+    "n_observations": 40,
+    "r_squared": 0.0009696154995781914,
+    "adjusted_r_squared": -0.025320657776748856,
+    "coefficients": {
+      "const": -0.022785258341829786,
+      "hedge_rate_per_1k": -0.0022719813554251235
+    },
+    "p_values_hc3": {
+      "const": 0.0023762642331916148,
+      "hedge_rate_per_1k": 0.8375660192034295
+    },
+    "confidence_intervals_95_hc3": {
+      "const": [
+        -0.03748192247168056,
+        -0.008088594211979014
+      ],
+      "hedge_rate_per_1k": [
+        -0.02399311247316302,
+        0.019449149762312774
+      ]
+    }
+  },
+  "multivariate_controls_model": {
+    "target": "drawdown_5d",
+    "features": [
+      "hedge_rate_per_1k",
+      "net_tone",
+      "uncertainty_rate_per_1k",
+      "qa_hedge_rate_per_1k"
+    ],
+    "n_observations": 40,
+    "r_squared": 0.03777758296479139,
+    "adjusted_r_squared": -0.07219069326780381,
+    "coefficients": {
+      "const": -0.01630337281331997,
+      "hedge_rate_per_1k": -0.012956915294062225,
+      "net_tone": 0.011055011332464233,
+      "uncertainty_rate_per_1k": -0.0015403704867235834,
+      "qa_hedge_rate_per_1k": 0.013703378654969513
+    },
+    "p_values_hc3": {
+      "const": 0.6484735554203408,
+      "hedge_rate_per_1k": 0.6178230945295834,
+      "net_tone": 0.7382519693384626,
+      "uncertainty_rate_per_1k": 0.67874734159314,
+      "qa_hedge_rate_per_1k": 0.5210002624112187
+    },
+    "confidence_intervals_95_hc3": {
+      "const": [
+        -0.08639585053464513,
+        0.05378910490800518
+      ],
+      "hedge_rate_per_1k": [
+        -0.06385520251847293,
+        0.03794137193034847
+      ],
+      "net_tone": [
+        -0.05378469076041185,
+        0.07589471342534032
+      ],
+      "uncertainty_rate_per_1k": [
+        -0.00882976394604297,
+        0.005749022972595803
+      ],
+      "qa_hedge_rate_per_1k": [
+        -0.028144469601157927,
+        0.05555122691109695
+      ]
+    }
+  },
+  "spearman_hedge_vs_drawdown": {
+    "rho": -0.026357244861255652,
+    "p_value": 0.8717470384008192
+  }
+}
