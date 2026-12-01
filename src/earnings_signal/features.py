@@ -60,13 +60,21 @@ def count_terms(tokens: Iterable[str], terms: set[str]) -> int:
     return sum(counts[word] for word in terms)
 
 
+def matched_terms(tokens: Iterable[str], terms: set[str], limit: int = 12) -> str:
+    counts = Counter(token for token in tokens if token in terms)
+    ordered = sorted(counts.items(), key=lambda item: (-item[1], item[0]))[:limit]
+    return "; ".join(f"{word}={count}" for word, count in ordered)
+
+
 def extract_features(row: pd.Series, lexicon: dict[str, set[str]]) -> dict[str, Any]:
     prepared = flatten_prepared(row["prepared_remarks"])
     qa = flatten_qa(row["questions_and_answers"])
     full_text = f"{prepared} {qa}".strip()
     tokens = tokenize(full_text)
+    prepared_tokens = tokenize(prepared)
     qa_tokens = tokenize(qa)
     n_words = max(len(tokens), 1)
+    prepared_words = max(len(prepared_tokens), 1)
     qa_words = max(len(qa_tokens), 1)
 
     counts = {name: count_terms(tokens, words) for name, words in lexicon.items()}
@@ -74,6 +82,7 @@ def extract_features(row: pd.Series, lexicon: dict[str, set[str]]) -> dict[str, 
     negative = counts["negative"]
     hedge_count = count_terms(tokens, HEDGE_WORDS)
     qa_hedge_count = count_terms(qa_tokens, HEDGE_WORDS)
+    prepared_hedge_count = count_terms(prepared_tokens, HEDGE_WORDS)
     polarity_denominator = max(positive + negative, 1)
     net_tone = (positive - negative) / polarity_denominator
 
@@ -81,6 +90,8 @@ def extract_features(row: pd.Series, lexicon: dict[str, set[str]]) -> dict[str, 
         "ticker": row["ticker"],
         "date": pd.Timestamp(row["date"]).date().isoformat(),
         "word_count": len(tokens),
+        "prepared_word_count": len(prepared_tokens),
+        "qa_word_count": len(qa_tokens),
         "qa_word_share": len(qa_tokens) / n_words,
         "positive_count": positive,
         "negative_count": negative,
@@ -89,7 +100,10 @@ def extract_features(row: pd.Series, lexicon: dict[str, set[str]]) -> dict[str, 
         "strong_modal_count": counts["strong_modal"],
         "constraining_count": counts["constraining"],
         "hedge_word_count": hedge_count,
+        "prepared_hedge_count": prepared_hedge_count,
+        "qa_hedge_count": qa_hedge_count,
         "hedge_rate_per_1k": 1000 * hedge_count / n_words,
+        "prepared_hedge_rate_per_1k": 1000 * prepared_hedge_count / prepared_words,
         "qa_hedge_rate_per_1k": 1000 * qa_hedge_count / qa_words,
         "positive_rate_per_1k": 1000 * positive / n_words,
         "negative_rate_per_1k": 1000 * negative / n_words,
@@ -97,6 +111,14 @@ def extract_features(row: pd.Series, lexicon: dict[str, set[str]]) -> dict[str, 
         "net_tone": net_tone,
         "sentiment_score_0_10": float(np.clip(5 + 5 * net_tone, 0, 10)),
         "numeric_density_per_1k": 1000 * len(re.findall(r"\b\d+(?:\.\d+)?%?\b", full_text)) / n_words,
+        "hedge_terms": matched_terms(tokens, HEDGE_WORDS),
+        "positive_terms": matched_terms(tokens, lexicon["positive"]),
+        "negative_terms": matched_terms(tokens, lexicon["negative"]),
+        "uncertainty_terms": matched_terms(tokens, lexicon["uncertainty"]),
+        "prepared_positive_rate_per_1k": 1000 * count_terms(prepared_tokens, lexicon["positive"]) / prepared_words,
+        "prepared_negative_rate_per_1k": 1000 * count_terms(prepared_tokens, lexicon["negative"]) / prepared_words,
+        "qa_positive_rate_per_1k": 1000 * count_terms(qa_tokens, lexicon["positive"]) / qa_words,
+        "qa_negative_rate_per_1k": 1000 * count_terms(qa_tokens, lexicon["negative"]) / qa_words,
     }
 
 

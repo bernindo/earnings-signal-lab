@@ -9,6 +9,11 @@ STRUX_PATH = RAW_DIR / "strux_train.parquet"
 LM_PATH = RAW_DIR / "Loughran-McDonald_MasterDictionary_1993-2025.csv"
 SAMPLE_PATH = PROCESSED_DIR / "analysis_sample.parquet"
 SIGNALS_PATH = PROCESSED_DIR / "signals.csv"
+MARKET_CACHE_PATH = PROCESSED_DIR / "market_prices.parquet"
+EXCLUSIONS_PATH = OUTPUT_DIR / "excluded_observations.csv"
+MODEL_TABLE_PATH = OUTPUT_DIR / "model_comparison.csv"
+ROBUSTNESS_PATH = OUTPUT_DIR / "robustness_checks.csv"
+DASHBOARD_DATA_PATH = OUTPUT_DIR / "dashboard_data.json"
 RESULTS_PATH = OUTPUT_DIR / "model_results.json"
 REPORT_PATH = OUTPUT_DIR / "research_report.md"
 
@@ -21,8 +26,6 @@ LM_URL = (
     "id=1iq2RUf8qGFEAk1g8wQntP3habOnR3fXF&export=download&confirm=t"
 )
 
-# Four calls for each name, selected from firms with dense coverage in STRUX.
-DEFAULT_TICKERS = ["XOM", "AVGO", "CSCO", "KR", "BKNG", "LOW", "SBUX", "AMAT", "CRM", "HD"]
 HEDGE_WORDS = {
     "challenging",
     "headwinds",

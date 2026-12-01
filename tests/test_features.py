@@ -16,6 +16,10 @@ def test_tokenize_and_exact_hedge_count():
     }
     result = extract_features(row, lexicon)
     assert result["hedge_word_count"] == 3
+    assert result["prepared_hedge_count"] == 2
+    assert result["qa_hedge_count"] == 1
+    assert result["hedge_rate_per_1k"] == 1000 * 3 / result["word_count"]
+    assert result["hedge_terms"] == "cautious=1; challenging=1; headwinds=1"
     assert "challenges" in tokenize("Challenges")
 
 

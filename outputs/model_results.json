@@ -4,32 +4,34 @@
     "drawdown_definition": "Minimum cumulative adjusted-close return during the five-session window",
     "benchmark": "SPY; reported for abnormal returns but not used in the primary drawdown regression",
     "standard_errors": "HC3 heteroskedasticity-consistent",
-    "interpretation": "Exploratory association, not a causal estimate or trading strategy"
+    "interpretation": "Exploratory association, not a causal estimate or trading strategy",
+    "primary_specification": "HC3 OLS of five-session drawdown on hedge terms per 1,000 words",
+    "multiple_testing": "Benjamini-Hochberg FDR across the exploratory signal screen"
   },
   "univariate_hedge_model": {
     "target": "drawdown_5d",
     "features": [
       "hedge_rate_per_1k"
     ],
-    "n_observations": 40,
-    "r_squared": 0.0009696154995781914,
-    "adjusted_r_squared": -0.025320657776748856,
+    "n_observations": 1078,
+    "r_squared": 0.003971821519502039,
+    "adjusted_r_squared": 0.003046144773702353,
     "coefficients": {
-      "const": -0.022785258341829786,
-      "hedge_rate_per_1k": -0.0022719813554251235
+      "const": -0.02945607305813244,
+      "hedge_rate_per_1k": -0.006322960717139136
     },
     "p_values_hc3": {
-      "const": 0.0023762642331916148,
-      "hedge_rate_per_1k": 0.8375660192034295
+      "const": 2.181244890847717e-65,
+      "hedge_rate_per_1k": 0.06580746445725712
     },
     "confidence_intervals_95_hc3": {
       "const": [
-        -0.03748192247168056,
-        -0.008088594211979014
+        -0.03283670303072686,
+        -0.026075443085538014
       ],
       "hedge_rate_per_1k": [
-        -0.02399311247316302,
-        0.019449149762312774
+        -0.013059142608295222,
+        0.0004132211740169511
       ]
     }
   },
@@ -41,48 +43,1248 @@
       "uncertainty_rate_per_1k",
       "qa_hedge_rate_per_1k"
     ],
-    "n_observations": 40,
-    "r_squared": 0.03777758296479139,
-    "adjusted_r_squared": -0.07219069326780381,
+    "n_observations": 1078,
+    "r_squared": 0.012896829351027872,
+    "adjusted_r_squared": 0.009217041203221754,
     "coefficients": {
-      "const": -0.01630337281331997,
-      "hedge_rate_per_1k": -0.012956915294062225,
-      "net_tone": 0.011055011332464233,
-      "uncertainty_rate_per_1k": -0.0015403704867235834,
-      "qa_hedge_rate_per_1k": 0.013703378654969513
+      "const": -0.0354944785134146,
+      "hedge_rate_per_1k": -0.015396012846408045,
+      "net_tone": 0.011558443449880221,
+      "uncertainty_rate_per_1k": 0.00022077196324019098,
+      "qa_hedge_rate_per_1k": 0.013810171935119896
     },
     "p_values_hc3": {
-      "const": 0.6484735554203408,
-      "hedge_rate_per_1k": 0.6178230945295834,
-      "net_tone": 0.7382519693384626,
-      "uncertainty_rate_per_1k": 0.67874734159314,
-      "qa_hedge_rate_per_1k": 0.5210002624112187
+      "const": 2.3155341384293276e-06,
+      "hedge_rate_per_1k": 0.010924028360865949,
+      "net_tone": 0.11837044993727394,
+      "uncertainty_rate_per_1k": 0.7459043732595367,
+      "qa_hedge_rate_per_1k": 0.021345776745193286
     },
     "confidence_intervals_95_hc3": {
       "const": [
-        -0.08639585053464513,
-        0.05378910490800518
+        -0.05022178994009475,
+        -0.02076716708673445
       ],
       "hedge_rate_per_1k": [
-        -0.06385520251847293,
-        0.03794137193034847
+        -0.027252284543970863,
+        -0.003539741148845227
       ],
       "net_tone": [
-        -0.05378469076041185,
-        0.07589471342534032
+        -0.0029480926067392953,
+        0.02606497950649974
       ],
       "uncertainty_rate_per_1k": [
-        -0.00882976394604297,
-        0.005749022972595803
+        -0.0011145543516360367,
+        0.0015560982781164187
       ],
       "qa_hedge_rate_per_1k": [
-        -0.028144469601157927,
-        0.05555122691109695
+        0.002050984105270104,
+        0.025569359764969688
       ]
     }
   },
   "spearman_hedge_vs_drawdown": {
-    "rho": -0.026357244861255652,
-    "p_value": 0.8717470384008192
+    "rho": -0.04431538505085986,
+    "p_value": 0.14593817018340793
+  },
+  "coefficient_comparison": [
+    {
+      "specification": "Primary: hedge only",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006322960717139136,
+      "ci_low": -0.013059142608295222,
+      "ci_high": 0.0004132211740169511,
+      "p_value_hc3": 0.06580746445725712,
+      "r_squared": 0.003971821519502039,
+      "n_observations": 1078
+    },
+    {
+      "specification": "Controls: tone, uncertainty, Q&A hedge",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.015396012846408045,
+      "ci_low": -0.027252284543970863,
+      "ci_high": -0.003539741148845227,
+      "p_value_hc3": 0.010924028360865949,
+      "r_squared": 0.012896829351027872,
+      "n_observations": 1078
+    }
+  ],
+  "signal_screen": [
+    {
+      "specification": "Exploratory univariate",
+      "target": "return_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.008068489284657943,
+      "ci_low": -0.018346349344658213,
+      "ci_high": 0.0022093707753423272,
+      "p_value_hc3": 0.12389168940025967,
+      "r_squared": 0.002491551075971765,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.2973400545606232
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "return_5d",
+      "feature": "positive_rate_per_1k",
+      "coefficient": 0.0009137704944577307,
+      "ci_low": -9.973746733018911e-05,
+      "ci_high": 0.0019272784562456504,
+      "p_value_hc3": 0.07721357412509806,
+      "r_squared": 0.0033474222082365834,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.2616135202361669
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "return_5d",
+      "feature": "negative_rate_per_1k",
+      "coefficient": -0.00032037363228464726,
+      "ci_low": -0.0017720704966809454,
+      "ci_high": 0.001131323232111651,
+      "p_value_hc3": 0.6653470750975096,
+      "r_squared": 0.0001612909386147221,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.9232771088934585
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "return_5d",
+      "feature": "uncertainty_rate_per_1k",
+      "coefficient": -0.0005196683534909093,
+      "ci_low": -0.0024224181760005986,
+      "ci_high": 0.0013830814690187802,
+      "p_value_hc3": 0.5924463227570604,
+      "r_squared": 0.000274812615219,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.8886694841355907
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "return_5d",
+      "feature": "net_tone",
+      "coefficient": 0.012348499116249611,
+      "ci_low": -0.010138192305989042,
+      "ci_high": 0.03483519053848826,
+      "p_value_hc3": 0.28178937969253204,
+      "r_squared": 0.0012881781969390493,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.4830675080443406
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "return_5d",
+      "feature": "qa_hedge_rate_per_1k",
+      "coefficient": -0.0013209218860160436,
+      "ci_low": -0.011599436988353973,
+      "ci_high": 0.008957593216321887,
+      "p_value_hc3": 0.8011332971460449,
+      "r_squared": 5.495394212362559e-05,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.9232771088934585
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006322960717139136,
+      "ci_low": -0.013059142608295222,
+      "ci_high": 0.0004132211740169511,
+      "p_value_hc3": 0.06580746445725712,
+      "r_squared": 0.003971821519502039,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.2616135202361669
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "drawdown_5d",
+      "feature": "positive_rate_per_1k",
+      "coefficient": 0.00043608922731431713,
+      "ci_low": -0.0002052336540954162,
+      "ci_high": 0.0010774121087240504,
+      "p_value_hc3": 0.1826158504657256,
+      "r_squared": 0.0019790208264862663,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.3799775470818405
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "drawdown_5d",
+      "feature": "negative_rate_per_1k",
+      "coefficient": -0.0007503890112540827,
+      "ci_low": -0.0016487973088026634,
+      "ci_high": 0.00014801928629449798,
+      "p_value_hc3": 0.1016209219627254,
+      "r_squared": 0.0022968508051435244,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.2709891252339344
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "drawdown_5d",
+      "feature": "uncertainty_rate_per_1k",
+      "coefficient": -0.00017494932390994046,
+      "ci_low": -0.0014710410124248315,
+      "ci_high": 0.0011211423646049505,
+      "p_value_hc3": 0.7913482256222099,
+      "r_squared": 8.084852061929215e-05,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.9232771088934585
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "drawdown_5d",
+      "feature": "net_tone",
+      "coefficient": 0.013657373153239637,
+      "ci_low": -0.00022273824622268297,
+      "ci_high": 0.027537484552701955,
+      "p_value_hc3": 0.05379149002930613,
+      "r_squared": 0.004090207692987624,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.2616135202361669
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "drawdown_5d",
+      "feature": "qa_hedge_rate_per_1k",
+      "coefficient": -0.00011858621573289775,
+      "ci_low": -0.006482489745439575,
+      "ci_high": 0.006245317313973779,
+      "p_value_hc3": 0.970865857895307,
+      "r_squared": 1.1496785178310986e-06,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.970865857895307
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "abnormal_return_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.009446912220365321,
+      "ci_low": -0.019191761080200105,
+      "ci_high": 0.00029793663946946214,
+      "p_value_hc3": 0.05742780203393499,
+      "r_squared": 0.0038319419363660456,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.2616135202361669
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "abnormal_return_5d",
+      "feature": "positive_rate_per_1k",
+      "coefficient": 0.0008145474505652067,
+      "ci_low": -0.00011888752752989762,
+      "ci_high": 0.001747982428660311,
+      "p_value_hc3": 0.08720450674538896,
+      "r_squared": 0.0029841649685408145,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.2616135202361669
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "abnormal_return_5d",
+      "feature": "negative_rate_per_1k",
+      "coefficient": -0.0006506823278510804,
+      "ci_low": -0.0020043817182467507,
+      "ci_high": 0.0007030170625445902,
+      "p_value_hc3": 0.3461438147861059,
+      "r_squared": 0.0007464286163824108,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.5538301036577694
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "abnormal_return_5d",
+      "feature": "uncertainty_rate_per_1k",
+      "coefficient": -0.00018505078421956754,
+      "ci_low": -0.0019198993406082268,
+      "ci_high": 0.0015497977721690918,
+      "p_value_hc3": 0.834398955280909,
+      "r_squared": 3.909487267583778e-05,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.9232771088934585
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "abnormal_return_5d",
+      "feature": "net_tone",
+      "coefficient": 0.013810985725126634,
+      "ci_low": -0.006842745453809553,
+      "ci_high": 0.03446471690406282,
+      "p_value_hc3": 0.18998877354092025,
+      "r_squared": 0.0018078015963123306,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.3799775470818405
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "abnormal_return_5d",
+      "feature": "qa_hedge_rate_per_1k",
+      "coefficient": -0.0015250107472196545,
+      "ci_low": -0.011233086302281899,
+      "ci_high": 0.00818306480784259,
+      "p_value_hc3": 0.7581702085448034,
+      "r_squared": 8.217585042757936e-05,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.9232771088934585
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "abnormal_drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006125771155001646,
+      "ci_low": -0.012118853925287006,
+      "ci_high": -0.0001326883847162872,
+      "p_value_hc3": 0.045138866679603436,
+      "r_squared": 0.004197398089116899,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.2616135202361669
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "abnormal_drawdown_5d",
+      "feature": "positive_rate_per_1k",
+      "coefficient": 0.0003314556598397315,
+      "ci_low": -0.0002487895280591223,
+      "ci_high": 0.0009117008477385853,
+      "p_value_hc3": 0.26288525234537985,
+      "r_squared": 0.0012872425664572917,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.4830675080443406
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "abnormal_drawdown_5d",
+      "feature": "negative_rate_per_1k",
+      "coefficient": -0.0007287002553496456,
+      "ci_low": -0.00155753310083245,
+      "ci_high": 0.00010013259013315888,
+      "p_value_hc3": 0.0848563995528452,
+      "r_squared": 0.002438751584058041,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.2616135202361669
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "abnormal_drawdown_5d",
+      "feature": "uncertainty_rate_per_1k",
+      "coefficient": 8.265740193306884e-05,
+      "ci_low": -0.0010355632887165114,
+      "ci_high": 0.0012008780925826489,
+      "p_value_hc3": 0.8848072293562311,
+      "r_squared": 2.031986919071027e-05,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.9232771088934585
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "abnormal_drawdown_5d",
+      "feature": "net_tone",
+      "coefficient": 0.011780179504725421,
+      "ci_low": -0.0007357479467457826,
+      "ci_high": 0.024296106956196627,
+      "p_value_hc3": 0.06507425807965847,
+      "r_squared": 0.0034262945290117752,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.2616135202361669
+    },
+    {
+      "specification": "Exploratory univariate",
+      "target": "abnormal_drawdown_5d",
+      "feature": "qa_hedge_rate_per_1k",
+      "coefficient": -0.0004472774118121052,
+      "ci_low": -0.006368594408236815,
+      "ci_high": 0.005474039584612604,
+      "p_value_hc3": 0.8823037569250688,
+      "r_squared": 1.8415003027794086e-05,
+      "n_observations": 1078,
+      "q_value_fdr_bh": 0.9232771088934585
+    }
+  ],
+  "leave_one_ticker_out": [
+    {
+      "specification": "Exclude ADSK",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.0065641589441831644,
+      "ci_low": -0.01328501881703455,
+      "ci_high": 0.00015670092866822138,
+      "p_value_hc3": 0.055586146511705604,
+      "r_squared": 0.004331940511377752,
+      "n_observations": 1076,
+      "excluded_ticker": "ADSK"
+    },
+    {
+      "specification": "Exclude ALB",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.007295330706657836,
+      "ci_low": -0.014104187220948703,
+      "ci_high": -0.00048647419236696847,
+      "p_value_hc3": 0.035729012176001516,
+      "r_squared": 0.0054329417893914655,
+      "n_observations": 1056,
+      "excluded_ticker": "ALB"
+    },
+    {
+      "specification": "Exclude AMAT",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006412373514563151,
+      "ci_low": -0.013221588844354665,
+      "ci_high": 0.0003968418152283633,
+      "p_value_hc3": 0.06493039206538147,
+      "r_squared": 0.004084614961490374,
+      "n_observations": 1054,
+      "excluded_ticker": "AMAT"
+    },
+    {
+      "specification": "Exclude AMT",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006337773822860161,
+      "ci_low": -0.013122548640170137,
+      "ci_high": 0.0004470009944498145,
+      "p_value_hc3": 0.06712505940182202,
+      "r_squared": 0.003997081857535556,
+      "n_observations": 1055,
+      "excluded_ticker": "AMT"
+    },
+    {
+      "specification": "Exclude AMZN",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006290370691694719,
+      "ci_low": -0.013033637863992883,
+      "ci_high": 0.00045289648060344544,
+      "p_value_hc3": 0.06750043291195124,
+      "r_squared": 0.003927769562151351,
+      "n_observations": 1077,
+      "excluded_ticker": "AMZN"
+    },
+    {
+      "specification": "Exclude ATO",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006015569773815648,
+      "ci_low": -0.012808233932722991,
+      "ci_high": 0.0007770943850916963,
+      "p_value_hc3": 0.08260978572068421,
+      "r_squared": 0.0035746910927365594,
+      "n_observations": 1062,
+      "excluded_ticker": "ATO"
+    },
+    {
+      "specification": "Exclude AVGO",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.00453361300862056,
+      "ci_low": -0.010532760560792994,
+      "ci_high": 0.0014655345435518746,
+      "p_value_hc3": 0.1385630174613479,
+      "r_squared": 0.0020880023115761315,
+      "n_observations": 1053,
+      "excluded_ticker": "AVGO"
+    },
+    {
+      "specification": "Exclude BA",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006149927187807564,
+      "ci_low": -0.012976154708338104,
+      "ci_high": 0.0006763003327229754,
+      "p_value_hc3": 0.07743227920089236,
+      "r_squared": 0.0037524416317598064,
+      "n_observations": 1055,
+      "excluded_ticker": "BA"
+    },
+    {
+      "specification": "Exclude BAC",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006433511005684145,
+      "ci_low": -0.013207418575137082,
+      "ci_high": 0.0003403965637687927,
+      "p_value_hc3": 0.06267733049190485,
+      "r_squared": 0.0041285287565761,
+      "n_observations": 1054,
+      "excluded_ticker": "BAC"
+    },
+    {
+      "specification": "Exclude BIDU",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.005837039302259059,
+      "ci_low": -0.012517517547226794,
+      "ci_high": 0.0008434389427086743,
+      "p_value_hc3": 0.08680269551558449,
+      "r_squared": 0.0035518637295899325,
+      "n_observations": 1055,
+      "excluded_ticker": "BIDU"
+    },
+    {
+      "specification": "Exclude BKNG",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006750950001239874,
+      "ci_low": -0.013522172236559132,
+      "ci_high": 2.0272234079384346e-05,
+      "p_value_hc3": 0.05068985495692413,
+      "r_squared": 0.004629393681757854,
+      "n_observations": 1053,
+      "excluded_ticker": "BKNG"
+    },
+    {
+      "specification": "Exclude C",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006714236988352337,
+      "ci_low": -0.013580746339683453,
+      "ci_high": 0.00015227236297877828,
+      "p_value_hc3": 0.05530152933763819,
+      "r_squared": 0.004398367922596846,
+      "n_observations": 1073,
+      "excluded_ticker": "C"
+    },
+    {
+      "specification": "Exclude CCI",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.005980054639910413,
+      "ci_low": -0.012779031053127048,
+      "ci_high": 0.0008189217733062222,
+      "p_value_hc3": 0.0847275895077337,
+      "r_squared": 0.003545848350831271,
+      "n_observations": 1057,
+      "excluded_ticker": "CCI"
+    },
+    {
+      "specification": "Exclude COST",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006144983614515725,
+      "ci_low": -0.012940863457947701,
+      "ci_high": 0.0006508962289162494,
+      "p_value_hc3": 0.0763543240446997,
+      "r_squared": 0.003743426505228409,
+      "n_observations": 1055,
+      "excluded_ticker": "COST"
+    },
+    {
+      "specification": "Exclude CRM",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006302940476970656,
+      "ci_low": -0.013026393129975932,
+      "ci_high": 0.00042051217603462053,
+      "p_value_hc3": 0.06615384145451282,
+      "r_squared": 0.004010061921284946,
+      "n_observations": 1054,
+      "excluded_ticker": "CRM"
+    },
+    {
+      "specification": "Exclude CRTO",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006364018993864424,
+      "ci_low": -0.013276680884638539,
+      "ci_high": 0.00054864289690969,
+      "p_value_hc3": 0.07116769599764781,
+      "r_squared": 0.0039511169861115025,
+      "n_observations": 1070,
+      "excluded_ticker": "CRTO"
+    },
+    {
+      "specification": "Exclude CSCO",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.005596752903885094,
+      "ci_low": -0.012412175430219784,
+      "ci_high": 0.0012186696224495957,
+      "p_value_hc3": 0.10750668423262817,
+      "r_squared": 0.003157214333985081,
+      "n_observations": 1053,
+      "excluded_ticker": "CSCO"
+    },
+    {
+      "specification": "Exclude D",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.005944894070006757,
+      "ci_low": -0.012739491057668487,
+      "ci_high": 0.0008497029176549728,
+      "p_value_hc3": 0.08637101447081268,
+      "r_squared": 0.0035133785733082457,
+      "n_observations": 1054,
+      "excluded_ticker": "D"
+    },
+    {
+      "specification": "Exclude DAL",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006698258896021566,
+      "ci_low": -0.013501097827634766,
+      "ci_high": 0.00010458003559163289,
+      "p_value_hc3": 0.053627476145822826,
+      "r_squared": 0.00445442513394223,
+      "n_observations": 1054,
+      "excluded_ticker": "DAL"
+    },
+    {
+      "specification": "Exclude DD",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.005787121765168509,
+      "ci_low": -0.012760718731682129,
+      "ci_high": 0.00118647520134511,
+      "p_value_hc3": 0.1038434928378868,
+      "r_squared": 0.0031174117072826357,
+      "n_observations": 1062,
+      "excluded_ticker": "DD"
+    },
+    {
+      "specification": "Exclude DG",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.005989019578345254,
+      "ci_low": -0.012800801106115058,
+      "ci_high": 0.0008227619494245511,
+      "p_value_hc3": 0.0848470363172349,
+      "r_squared": 0.0036352074108123578,
+      "n_observations": 1055,
+      "excluded_ticker": "DG"
+    },
+    {
+      "specification": "Exclude DIS",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006057647192023683,
+      "ci_low": -0.012865891372303106,
+      "ci_high": 0.0007505969882557412,
+      "p_value_hc3": 0.08117977426983805,
+      "r_squared": 0.003650337606438847,
+      "n_observations": 1054,
+      "excluded_ticker": "DIS"
+    },
+    {
+      "specification": "Exclude DLTR",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006640787918155036,
+      "ci_low": -0.01336844542608591,
+      "ci_high": 8.686958977583651e-05,
+      "p_value_hc3": 0.053032483259641335,
+      "r_squared": 0.004499723246642273,
+      "n_observations": 1072,
+      "excluded_ticker": "DLTR"
+    },
+    {
+      "specification": "Exclude DUK",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006236728526033679,
+      "ci_low": -0.0129819248006065,
+      "ci_high": 0.0005084677485391416,
+      "p_value_hc3": 0.06995258320399247,
+      "r_squared": 0.0038611320951271733,
+      "n_observations": 1074,
+      "excluded_ticker": "DUK"
+    },
+    {
+      "specification": "Exclude ECL",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006294033662407238,
+      "ci_low": -0.013064455749502806,
+      "ci_high": 0.00047638842468833084,
+      "p_value_hc3": 0.06844668826678925,
+      "r_squared": 0.003950595991548234,
+      "n_observations": 1062,
+      "excluded_ticker": "ECL"
+    },
+    {
+      "specification": "Exclude EOG",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006281874359586925,
+      "ci_low": -0.013074326170350377,
+      "ci_high": 0.0005105774511765275,
+      "p_value_hc3": 0.06988787198759595,
+      "r_squared": 0.003908291859714197,
+      "n_observations": 1054,
+      "excluded_ticker": "EOG"
+    },
+    {
+      "specification": "Exclude EQIX",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006301730785442189,
+      "ci_low": -0.013090362308065102,
+      "ci_high": 0.0004869007371807255,
+      "p_value_hc3": 0.06885201698031425,
+      "r_squared": 0.003942028827857547,
+      "n_observations": 1057,
+      "excluded_ticker": "EQIX"
+    },
+    {
+      "specification": "Exclude EXEL",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006777082811153736,
+      "ci_low": -0.013513743953858674,
+      "ci_high": -4.042166844879687e-05,
+      "p_value_hc3": 0.04864109224110569,
+      "r_squared": 0.004666360921197987,
+      "n_observations": 1055,
+      "excluded_ticker": "EXEL"
+    },
+    {
+      "specification": "Exclude FDX",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.005986947711647346,
+      "ci_low": -0.012773606195184431,
+      "ci_high": 0.0007997107718897391,
+      "p_value_hc3": 0.08380726559402,
+      "r_squared": 0.003550654456636826,
+      "n_observations": 1054,
+      "excluded_ticker": "FDX"
+    },
+    {
+      "specification": "Exclude GILD",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006309380196285903,
+      "ci_low": -0.013062723405093919,
+      "ci_high": 0.00044396301252211303,
+      "p_value_hc3": 0.06708316134203307,
+      "r_squared": 0.0039528426780153225,
+      "n_observations": 1070,
+      "excluded_ticker": "GILD"
+    },
+    {
+      "specification": "Exclude GIS",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006342161952695959,
+      "ci_low": -0.013109377739656928,
+      "ci_high": 0.00042505383426500853,
+      "p_value_hc3": 0.06623097976246267,
+      "r_squared": 0.004091832816068175,
+      "n_observations": 1055,
+      "excluded_ticker": "GIS"
+    },
+    {
+      "specification": "Exclude HAL",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006416630582663909,
+      "ci_low": -0.01317173014822023,
+      "ci_high": 0.0003384689828924139,
+      "p_value_hc3": 0.06263712166020069,
+      "r_squared": 0.004165573843650461,
+      "n_observations": 1055,
+      "excluded_ticker": "HAL"
+    },
+    {
+      "specification": "Exclude HD",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.0067128350440705704,
+      "ci_low": -0.013548077111039065,
+      "ci_high": 0.00012240702289792547,
+      "p_value_hc3": 0.05424631000798385,
+      "r_squared": 0.004462214685537869,
+      "n_observations": 1054,
+      "excluded_ticker": "HD"
+    },
+    {
+      "specification": "Exclude HON",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.00799769788123969,
+      "ci_low": -0.015969654903894712,
+      "ci_high": -2.574085858466843e-05,
+      "p_value_hc3": 0.04926482539901759,
+      "r_squared": 0.005289190352056217,
+      "n_observations": 1055,
+      "excluded_ticker": "HON"
+    },
+    {
+      "specification": "Exclude JNJ",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006387363988336236,
+      "ci_low": -0.013180242582236018,
+      "ci_high": 0.00040551460556354727,
+      "p_value_hc3": 0.0653348543327683,
+      "r_squared": 0.004048360593595257,
+      "n_observations": 1055,
+      "excluded_ticker": "JNJ"
+    },
+    {
+      "specification": "Exclude JPM",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006377557222606536,
+      "ci_low": -0.013305656150610565,
+      "ci_high": 0.0005505417053974929,
+      "p_value_hc3": 0.07119755313815747,
+      "r_squared": 0.0038745424872758116,
+      "n_observations": 1054,
+      "excluded_ticker": "JPM"
+    },
+    {
+      "specification": "Exclude KR",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006412025830553979,
+      "ci_low": -0.01315931379858824,
+      "ci_high": 0.00033526213748028173,
+      "p_value_hc3": 0.06252187969198995,
+      "r_squared": 0.004178512828500569,
+      "n_observations": 1053,
+      "excluded_ticker": "KR"
+    },
+    {
+      "specification": "Exclude LOW",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006605250102204189,
+      "ci_low": -0.013401679373708418,
+      "ci_high": 0.00019117916930004152,
+      "p_value_hc3": 0.05680198267347056,
+      "r_squared": 0.0043859262267892385,
+      "n_observations": 1053,
+      "excluded_ticker": "LOW"
+    },
+    {
+      "specification": "Exclude MA",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006505459348832446,
+      "ci_low": -0.013297720103115505,
+      "ci_high": 0.0002868014054506112,
+      "p_value_hc3": 0.060489998934579334,
+      "r_squared": 0.004211860065685857,
+      "n_observations": 1054,
+      "excluded_ticker": "MA"
+    },
+    {
+      "specification": "Exclude MCK",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006959794559318338,
+      "ci_low": -0.013799552889377615,
+      "ci_high": -0.00012003622925906184,
+      "p_value_hc3": 0.046112626720595275,
+      "r_squared": 0.004775587608540355,
+      "n_observations": 1055,
+      "excluded_ticker": "MCK"
+    },
+    {
+      "specification": "Exclude MOS",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006317522466166874,
+      "ci_low": -0.013064556207553625,
+      "ci_high": 0.000429511275219876,
+      "p_value_hc3": 0.06647693524346558,
+      "r_squared": 0.004066788925915277,
+      "n_observations": 1057,
+      "excluded_ticker": "MOS"
+    },
+    {
+      "specification": "Exclude MRK",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.0059466598747401,
+      "ci_low": -0.012721801291116351,
+      "ci_high": 0.0008284815416361507,
+      "p_value_hc3": 0.08537890480939207,
+      "r_squared": 0.003519812583537618,
+      "n_observations": 1055,
+      "excluded_ticker": "MRK"
+    },
+    {
+      "specification": "Exclude NEE",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006005479418614194,
+      "ci_low": -0.012789906795691426,
+      "ci_high": 0.0007789479584630393,
+      "p_value_hc3": 0.08275276649674373,
+      "r_squared": 0.0035908506104728177,
+      "n_observations": 1057,
+      "excluded_ticker": "NEE"
+    },
+    {
+      "specification": "Exclude NUE",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006516314478435868,
+      "ci_low": -0.013271991726306574,
+      "ci_high": 0.0002393627694348378,
+      "p_value_hc3": 0.05868847325234,
+      "r_squared": 0.004211412606213938,
+      "n_observations": 1073,
+      "excluded_ticker": "NUE"
+    },
+    {
+      "specification": "Exclude O",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006065127392042419,
+      "ci_low": -0.012841187603966048,
+      "ci_high": 0.000710932819881209,
+      "p_value_hc3": 0.07937434362495682,
+      "r_squared": 0.003655033620936332,
+      "n_observations": 1057,
+      "excluded_ticker": "O"
+    },
+    {
+      "specification": "Exclude OKE",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006314453357070663,
+      "ci_low": -0.013125225335017823,
+      "ci_high": 0.0004963186208764977,
+      "p_value_hc3": 0.06919624191038765,
+      "r_squared": 0.003943035225859592,
+      "n_observations": 1055,
+      "excluded_ticker": "OKE"
+    },
+    {
+      "specification": "Exclude OXY",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006347213518558753,
+      "ci_low": -0.013078319189127559,
+      "ci_high": 0.0003838921520100524,
+      "p_value_hc3": 0.06457598498769564,
+      "r_squared": 0.004042333363693418,
+      "n_observations": 1073,
+      "excluded_ticker": "OXY"
+    },
+    {
+      "specification": "Exclude PPG",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006579457978040194,
+      "ci_low": -0.013438914317299471,
+      "ci_high": 0.0002799983612190816,
+      "p_value_hc3": 0.06011358653626592,
+      "r_squared": 0.004248107680291602,
+      "n_observations": 1058,
+      "excluded_ticker": "PPG"
+    },
+    {
+      "specification": "Exclude PPL",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006286754960587774,
+      "ci_low": -0.013075398216379323,
+      "ci_high": 0.0005018882952037762,
+      "p_value_hc3": 0.06951427121555018,
+      "r_squared": 0.003911566386719856,
+      "n_observations": 1062,
+      "excluded_ticker": "PPL"
+    },
+    {
+      "specification": "Exclude PRU",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006084409666609489,
+      "ci_low": -0.012864501918223664,
+      "ci_high": 0.0006956825850046875,
+      "p_value_hc3": 0.07860152230664866,
+      "r_squared": 0.0037086671274725314,
+      "n_observations": 1055,
+      "excluded_ticker": "PRU"
+    },
+    {
+      "specification": "Exclude SBUX",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.00632911610730782,
+      "ci_low": -0.013278039361311805,
+      "ci_high": 0.0006198071466961656,
+      "p_value_hc3": 0.07423770656546723,
+      "r_squared": 0.0038890170989522854,
+      "n_observations": 1053,
+      "excluded_ticker": "SBUX"
+    },
+    {
+      "specification": "Exclude SPG",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006613888150673965,
+      "ci_low": -0.013398918721036306,
+      "ci_high": 0.0001711424196883778,
+      "p_value_hc3": 0.05606542235842475,
+      "r_squared": 0.004353790472204966,
+      "n_observations": 1064,
+      "excluded_ticker": "SPG"
+    },
+    {
+      "specification": "Exclude SRE",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006041324587452238,
+      "ci_low": -0.012835749654258993,
+      "ci_high": 0.0007531004793545175,
+      "p_value_hc3": 0.08138258373873952,
+      "r_squared": 0.0036050562760742144,
+      "n_observations": 1059,
+      "excluded_ticker": "SRE"
+    },
+    {
+      "specification": "Exclude TTWO",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006375827040102133,
+      "ci_low": -0.013161816160288671,
+      "ci_high": 0.0004101620800844039,
+      "p_value_hc3": 0.06554848444197447,
+      "r_squared": 0.0041102001095154606,
+      "n_observations": 1055,
+      "excluded_ticker": "TTWO"
+    },
+    {
+      "specification": "Exclude WM",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006312327459972248,
+      "ci_low": -0.013051597244154816,
+      "ci_high": 0.0004269423242103205,
+      "p_value_hc3": 0.06638761446368968,
+      "r_squared": 0.003961693501086216,
+      "n_observations": 1072,
+      "excluded_ticker": "WM"
+    },
+    {
+      "specification": "Exclude XOM",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006408126042453589,
+      "ci_low": -0.013228232701770946,
+      "ci_high": 0.00041198061686376856,
+      "p_value_hc3": 0.06553823509601725,
+      "r_squared": 0.004082992284727749,
+      "n_observations": 1053,
+      "excluded_ticker": "XOM"
+    }
+  ],
+  "outlier_sensitivity": [
+    {
+      "specification": "Primary sample",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006322960717139136,
+      "ci_low": -0.013059142608295222,
+      "ci_high": 0.0004132211740169511,
+      "p_value_hc3": 0.06580746445725712,
+      "r_squared": 0.003971821519502039,
+      "n_observations": 1078
+    },
+    {
+      "specification": "Exclude Cook's D > 4/N",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.002740395865288318,
+      "ci_low": -0.007153964164376764,
+      "ci_high": 0.0016731724338001274,
+      "p_value_hc3": 0.22362451111132742,
+      "r_squared": 0.0011024286658535276,
+      "n_observations": 1021,
+      "observations_removed": 57
+    },
+    {
+      "specification": "Winsorize target at 1st/99th pct",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.005111010763525961,
+      "ci_low": -0.010959441307238712,
+      "ci_high": 0.0007374197801867897,
+      "p_value_hc3": 0.08674288369467477,
+      "r_squared": 0.0029017442935569404,
+      "n_observations": 1078
+    }
+  ],
+  "influential_calls": [
+    {
+      "ticker": "AVGO",
+      "date": "2020-03-12",
+      "hedge_rate_per_1k": 1.4927848731132858,
+      "drawdown_5d": -0.31751855976260324,
+      "cooks_distance": 0.18322365234577528
+    },
+    {
+      "ticker": "DG",
+      "date": "2023-06-01",
+      "hedge_rate_per_1k": 1.0739041296495166,
+      "drawdown_5d": -0.22651564551525927,
+      "cooks_distance": 0.03844562950950648
+    },
+    {
+      "ticker": "JPM",
+      "date": "2022-01-14",
+      "hedge_rate_per_1k": 1.7476859343646838,
+      "drawdown_5d": -0.13760917827305164,
+      "cooks_distance": 0.03271919796935379
+    },
+    {
+      "ticker": "BIDU",
+      "date": "2019-05-17",
+      "hedge_rate_per_1k": 0.847457627118644,
+      "drawdown_5d": -0.2618087095819538,
+      "cooks_distance": 0.03209304623115997
+    },
+    {
+      "ticker": "FDX",
+      "date": "2019-09-17",
+      "hedge_rate_per_1k": 1.4173571740078499,
+      "drawdown_5d": -0.1607419408580274,
+      "cooks_distance": 0.031106641041234458
+    },
+    {
+      "ticker": "DD",
+      "date": "2019-05-02",
+      "hedge_rate_per_1k": 1.3804527885146327,
+      "drawdown_5d": -0.14769962419892435,
+      "cooks_distance": 0.023374855816740654
+    },
+    {
+      "ticker": "DD",
+      "date": "2019-01-31",
+      "hedge_rate_per_1k": 2.2459893048128343,
+      "drawdown_5d": -0.10374480359946492,
+      "cooks_distance": 0.02305208185563625
+    },
+    {
+      "ticker": "CRM",
+      "date": "2022-11-30",
+      "hedge_rate_per_1k": 1.5964877270005986,
+      "drawdown_5d": -0.12137390243142299,
+      "cooks_distance": 0.01862430786577534
+    },
+    {
+      "ticker": "ALB",
+      "date": "2022-02-17",
+      "hedge_rate_per_1k": 0.21910604732690622,
+      "drawdown_5d": -0.2601625042188861,
+      "cooks_distance": 0.018007824844743895
+    },
+    {
+      "ticker": "EXEL",
+      "date": "2018-02-26",
+      "hedge_rate_per_1k": 0.0,
+      "drawdown_5d": -0.1840054308051603,
+      "cooks_distance": 0.013540408544640899
+    },
+    {
+      "ticker": "ADSK",
+      "date": "2017-11-28",
+      "hedge_rate_per_1k": 0.09020386072523905,
+      "drawdown_5d": -0.17797916889512855,
+      "cooks_distance": 0.009942942169423454
+    },
+    {
+      "ticker": "DG",
+      "date": "2023-08-31",
+      "hedge_rate_per_1k": 0.4017274279401426,
+      "drawdown_5d": -0.21527336667796226,
+      "cooks_distance": 0.009498201438277237
+    }
+  ],
+  "prepared_vs_qa": {
+    "n_observations": 1078,
+    "mean_prepared_hedge_rate_per_1k": 0.5457573029110401,
+    "mean_qa_hedge_rate_per_1k": 0.31807146660088226,
+    "median_within_call_difference_qa_minus_prepared": -0.036058039085888186
+  },
+  "yearly_estimates": [
+    {
+      "specification": "2018",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": 0.003675420344504224,
+      "ci_low": -0.020059792180178483,
+      "ci_high": 0.027410632869186935,
+      "p_value_hc3": 0.7615070977943059,
+      "r_squared": 0.0005470540916567845,
+      "n_observations": 143,
+      "year": 2018
+    },
+    {
+      "specification": "2019",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.012680922309264313,
+      "ci_low": -0.03110695369540658,
+      "ci_high": 0.005745109076877954,
+      "p_value_hc3": 0.17738168861692294,
+      "r_squared": 0.014381015616891646,
+      "n_observations": 186,
+      "year": 2019
+    },
+    {
+      "specification": "2020",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.0025500568856729865,
+      "ci_low": -0.02335061849616101,
+      "ci_high": 0.018250504724815035,
+      "p_value_hc3": 0.8101109360727162,
+      "r_squared": 0.0005936700106724535,
+      "n_observations": 189,
+      "year": 2020
+    },
+    {
+      "specification": "2021",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006623540890884599,
+      "ci_low": -0.01823173815369377,
+      "ci_high": 0.00498465637192457,
+      "p_value_hc3": 0.26342216720140466,
+      "r_squared": 0.004562430672125362,
+      "n_observations": 195,
+      "year": 2021
+    },
+    {
+      "specification": "2022",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.006892720844590218,
+      "ci_low": -0.021489028722637075,
+      "ci_high": 0.007703587033456641,
+      "p_value_hc3": 0.35468445235454416,
+      "r_squared": 0.00510738650805298,
+      "n_observations": 188,
+      "year": 2022
+    },
+    {
+      "specification": "2023",
+      "target": "drawdown_5d",
+      "feature": "hedge_rate_per_1k",
+      "coefficient": -0.007910085144095167,
+      "ci_low": -0.020252047664463483,
+      "ci_high": 0.004431877376273149,
+      "p_value_hc3": 0.2090578967283956,
+      "r_squared": 0.010079730141628107,
+      "n_observations": 156,
+      "year": 2023
+    }
+  ],
+  "temporal_holdout": {
+    "method": "Chronological 70/30 split; exploratory stability check, not strategy backtest",
+    "train_end": "2022-02-07",
+    "test_start": "2022-02-08",
+    "n_train": 754,
+    "n_test": 324,
+    "train_coefficient": -0.0074562673351466265,
+    "test_rmse": 0.03924832732168217,
+    "test_r_squared": -0.004765478335290396
   }
 }

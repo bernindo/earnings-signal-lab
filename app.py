@@ -113,7 +113,7 @@ st.markdown(
 )
 
 if not SIGNALS_PATH.exists() or not RESULTS_PATH.exists():
-    st.error("Dati non disponibili. Esegui `.venv/bin/python scripts/run_pipeline.py` e ricarica la pagina.")
+    st.error("Analysis data are unavailable. Run `.venv/bin/python scripts/run_pipeline.py` and reload.")
     st.stop()
 
 panel = pd.read_csv(SIGNALS_PATH)
@@ -126,7 +126,7 @@ intercept = primary["coefficients"]["const"]
 confidence_interval = primary["confidence_intervals_95_hc3"]["hedge_rate_per_1k"]
 
 st.markdown('<div class="eyebrow">Exploratory financial-language research</div>', unsafe_allow_html=True)
-st.title("Do cautious words in earnings calls predict short-term drawdowns?")
+st.title("Is cautious earnings-call language associated with short-term drawdowns?")
 st.markdown(
     """
     <div class="hero-copy">
@@ -220,7 +220,7 @@ fig.update_layout(
 )
 st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False, "responsive": True})
 st.markdown(
-    '<div class="chart-note">The green line is the estimate from the model fitted across all 40 calls. A flatter line means a weaker relationship.</div>',
+    f'<div class="chart-note">The green line is the estimate from the model fitted across all {len(panel):,} calls. A flatter line means a weaker relationship.</div>',
     unsafe_allow_html=True,
 )
 
@@ -274,10 +274,27 @@ st.dataframe(
     },
 )
 
+st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
+st.header("Transcript signal explorer")
+st.markdown(
+    '<div class="section-kicker">Inspect published counts and matched terms without redistributing transcript text.</div>',
+    unsafe_allow_html=True,
+)
+call_labels = (panel["ticker"] + " · " + panel["date"].astype(str)).tolist()
+selected_call = st.selectbox("Call", call_labels)
+call = panel.loc[(panel["ticker"] + " · " + panel["date"].astype(str)).eq(selected_call)].iloc[0]
+e1, e2, e3, e4 = st.columns(4)
+e1.metric("Tone score", f"{call['sentiment_score_0_10']:.1f}")
+e2.metric("Hedge / 1,000", f"{call['hedge_rate_per_1k']:.2f}")
+e3.metric("Uncertainty / 1,000", f"{call['uncertainty_rate_per_1k']:.2f}")
+e4.metric("Return vs SPY", f"{call['abnormal_return_5d']:.1%}")
+st.markdown(f"**Matched hedge terms:** {call.get('hedge_terms') or 'None in the published top-term list'}")
+st.caption("Exact lexicon matches do not resolve context or negation. Full transcript text is not included in public outputs.")
+
 st.markdown(
     """
     <div class="research-note">
-      This is an exploratory study on a small, selected sample. It does not establish causality and does not
+      This is an exploratory study on a convenience sample. It does not establish causality and does not
       validate an investable trading signal.
     </div>
     """,

@@ -13,6 +13,8 @@ def test_event_window_uses_previous_session_as_baseline():
     assert result["baseline_date"] == dates[1].date().isoformat()
     assert round(result["drawdown_5d"], 6) == round(98 / 101 - 1, 6)
     assert round(result["return_5d"], 6) == round(105 / 101 - 1, 6)
+    assert round(result["abnormal_return_5d"], 6) == round(105 / 101 - 1, 6)
+    assert round(result["abnormal_drawdown_5d"], 6) == round(98 / 101 - 1, 6)
 
 
 def test_drawdown_is_never_positive():
