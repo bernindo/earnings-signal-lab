@@ -6,3 +6,10 @@ __pycache__
 data/raw
 data/processed/*.parquet
 outputs/*.md
+app.py
+pyproject.toml
+requirements.txt
+requirements-dev.txt
+src
+tests
+scripts/*.py
